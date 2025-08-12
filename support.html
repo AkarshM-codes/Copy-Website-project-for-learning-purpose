@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support - SomanyStyle</title>
+  <style>
+    /* Same styling as previous pages */
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background-color: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 50;
+    }
+    .container {
+      max-width: 1280px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a, nav button {
+      font-weight: 500;
+      color: #374151;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      position: relative;
+      padding: 0;
+      text-decoration: none;
+    }
+    nav a:hover, nav button:hover {
+      color: #dc2626;
+    }
+    .group {
+      position: relative;
+    }
+    .mega-menu {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      background: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      width: 16rem;
+      margin-top: 0.5rem;
+      padding: 1rem;
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      z-index: 100;
+    }
+    .group:hover .mega-menu {
+      display: grid;
+    }
+    .mega-menu a {
+      color: #374151;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+    .mega-menu a:hover {
+      color: #dc2626;
+    }
+    .mobile-menu-button {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #374151;
+    }
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        background: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 1rem;
+        z-index: 100;
+      }
+      nav.show {
+        display: flex;
+      }
+      .mobile-menu-button {
+        display: block;
+      }
+      .group:hover .mega-menu {
+        display: none;
+      }
+    }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    h1 {
+      color: #dc2626;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    footer {
+      background-color: #1f2937;
+      color: white;
+      padding: 2.5rem 1.5rem;
+      margin-top: 4rem;
+    }
+    .footer-container {
+      max-width: 1280px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .footer-container {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .footer-section h4 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-section li {
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+    .footer-section a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-section a:hover {
+      color: #f87171;
+    }
+    .footer-contact p {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin: 0.25rem 0;
+    }
+    .footer-copy {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+     <a href="test.html" class="logo">
+ <h1 style="font-size:1.5rem; font-weight:700; color:#dc2626;">SomanyStyle</h1></a>
+      <button class="mobile-menu-button" onclick="toggleMenu()">☰</button>
+      <nav id="nav-menu">
+        <div class="group">
+          <button>Products</button>
+          <div class="mega-menu">
+            <a href="tiles.html">Tiles</a>
+            <a href="bathware.html">Bathware</a>
+            <a href="smart-products.html">Smart Products</a>
+            <a href="accessories.html">Accessories</a>
+          </div>
+        </div>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Support</h1>
+    <p>If you have any questions or need assistance, we're here to help. Reach out to our support team via email, phone, or live chat.</p>
+    <p><strong>Email:</strong> support@somanystyle.com</p>
+    <p><strong>Phone:</strong> +91 98765 43211</p>
+    <p><strong>Live Chat:</strong> Available Monday to Friday, 9 AM to 6 PM</p>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="support.html">Help Center</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Tutorials</a></li>
+        </ul>
+      </div>
+      <div class="footer-section footer-contact">
+        <h4>Contact</h4>
+        <p>123 Somany Street<br />Chandigarh, India</p>
+        <p>Email: info@somanystyle.com</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="footer-copy">© 2025 SomanyStyle. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const navMenu = document.getElementById('nav-menu');
+      navMenu.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

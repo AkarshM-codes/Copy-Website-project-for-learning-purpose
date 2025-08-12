@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SomanyStyle - Home</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background-color: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 50;
+    }
+    .container {
+      max-width: 1280px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a, nav button {
+      font-weight: 500;
+      color: #374151;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      position: relative;
+      padding: 0;
+      text-decoration: none;
+    }
+    nav a:hover, nav button:hover {
+      color: #dc2626;
+    }
+    .group {
+      position: relative;
+    }
+    .mega-menu {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      background: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      width: 16rem;
+      margin-top: 0.5rem;
+      padding: 1rem;
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      z-index: 100;
+    }
+    .group:hover .mega-menu {
+      display: grid;
+    }
+    .mega-menu a {
+      color: #374151;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+    .mega-menu a:hover {
+      color: #dc2626;
+    }
+    .mobile-menu-button {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #374151;
+    }
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        background: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 1rem;
+        z-index: 100;
+      }
+      nav.show {
+        display: flex;
+      }
+      .mobile-menu-button {
+        display: block;
+      }
+      .group:hover .mega-menu {
+        display: none;
+      }
+    }
+    main {
+      max-width: 1280px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+    }
+    h1.section-title {
+      color: #dc2626;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #dc2626;
+      padding-bottom: 0.25rem;
+    }
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .tile-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .tile-card:hover {
+      transform: scale(1.05);
+    }
+    .tile-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .tile-card .content {
+      padding: 1rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tile-card h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.5rem;
+      color: #dc2626;
+    }
+    .tile-card p {
+      flex-grow: 1;
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 1rem;
+    }
+    .tile-card .price {
+      font-weight: 700;
+      color: #16a34a;
+      font-size: 1rem;
+    }
+    footer {
+      background-color: #1f2937;
+      color: white;
+      padding: 2.5rem 1.5rem;
+      margin-top: 4rem;
+    }
+    .footer-container {
+      max-width: 1280px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .footer-container {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .footer-section h4 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-section li {
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+    .footer-section a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-section a:hover {
+      color: #f87171;
+    }
+    .footer-contact p {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin: 0.25rem 0;
+    }
+    .footer-copy {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    /* Slideshow styles */
+    .slideshow-container {
+      max-width: 1280px;
+      margin: 2rem auto 3rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 400%;
+    }
+    .slide {
+      min-width: 100%;
+      position: relative;
+      user-select: none;
+    }
+    .slide img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 40px;
+      color: white;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      margin-top: -20px;
+      color: white;
+      font-weight: bold;
+      font-size: 30px;
+      border-radius: 50%;
+      background-color: rgba(0,0,0,0.4);
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.3s ease;
+      z-index: 10;
+    }
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.7);
+    }
+    .prev {
+      left: 10px;
+    }
+    .next {
+      right: 10px;
+    }
+    .dots-container {
+      text-align: center;
+      margin-top: 12px;
+    }
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 6px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+    .dot.active {
+      background-color: #dc2626;
+    }
+    
+  .collage-section {
+    background-color: #f9fafb;
+    padding: 2rem 1rem;
+  }
+
+  .collage-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: #1f2937;
+  }
+
+  .collage-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .collage-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    flex: 1 1 calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+    height: 250px;
+  }
+
+  .collage-box.large {
+    flex: 1 1 calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    height: 350px;
+  }
+
+  .collage-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .collage-box:hover img {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    .collage-box,
+    .collage-box.large {
+      flex: 1 1 100%;
+      max-width: 100%;
+      height: 200px;
+    }
+  }
+  .visualiser-section {
+    background-color: #fff;
+    padding: 4rem 1rem;
+  }
+
+  .visualiser-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .visualiser-text {
+    flex: 1 1 50%;
+  }
+
+  .visualiser-text h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 1rem;
+  }
+
+  .visualiser-text p {
+    font-size: 1rem;
+    color: #4b5563;
+    margin-bottom: 1.5rem;
+  }
+
+  .visualiser-text a {
+    background-color: #dc2626;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s ease;
+  }
+
+  .visualiser-text a:hover {
+    background-color: #b91c1c;
+  }
+
+  .visualiser-image {
+    flex: 1 1 50%;
+    text-align: center;
+  }
+
+  .visualiser-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .visualiser-wrapper {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  .innovation-section {
+    background-color: #f9fafb;
+    padding: 4rem 1rem;
+  }
+
+  .innovation-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .innovation-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 1rem;
+  }
+
+  .innovation-desc {
+    font-size: 1rem;
+    color: #4b5563;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .innovation-video iframe {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .innovation-video iframe {
+      height: 250px;
+    }
+  }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 style="font-size:1.5rem; font-weight:700; color:#dc2626;">SomanyStyle</h1>
+      <button class="mobile-menu-button" onclick="toggleMenu()">☰</button>
+      <nav id="nav-menu">
+        <div class="group">
+          <button>Products</button>
+          <div class="mega-menu">
+            <a href="#tiles">Tiles</a>
+            <a href="#bathware">Bathware</a>
+            <a href="#smart-products">Smart Products</a>
+            <a href="#accessories">Accessories</a>
+          </div>
+        </div>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Slideshow -->
+  <div class="slideshow-container" aria-label="Featured Products Slideshow">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80" alt="Marble Tile" />
+        <div class="slide-caption">Marble Elegance - Premium White Marble Tile</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1280&q=80" alt="Elegant Bathtub" />
+        <div class="slide-caption">Elegant Bathtub - Deep Soaking Tub</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1584270354949-12c15c6c6b37?auto=format&fit=crop&w=1280&q=80" alt="Smart Thermostat" />
+        <div class="slide-caption">Smart Thermostat - Energy Efficient</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1280&q=80" alt="Designer Door Handle" />
+        <div class="slide-caption">Designer Door Handle - Elegant & Durable</div>
+      </div>
+    </div>
+    <button class="prev" aria-label="Previous Slide" onclick="changeSlide(-1)">❮</button>
+    <button class="next" aria-label="Next Slide" onclick="changeSlide(1)">❯</button>
+  </div>
+  <div class="dots-container" id="dots-container" aria-label="Slideshow navigation dots"></div>
+<section class="collage-section">
+  <h2 class="collage-title">Tile Inspirations Gallery</h2>
+  <div class="collage-wrapper">
+    <div class="collage-box">
+      <img src="assets/download (1).jpg" alt="Living Room Tiles">
+    </div>
+    <div class="collage-box">
+      <img src="assets/download (2).jpg" alt="Kitchen Tiles">
+    </div>
+    <div class="collage-box large">
+      <img src="assets/download (3).jpg" alt="Bathroom Tiles">
+    </div>
+    <div class="collage-box">
+      <img src="assets/download (4).jpg" alt="Outdoor Tiles">
+    </div>
+    <div class="collage-box">
+      <img src="assets/download (2).jpg" alt="Floor Tiles">
+    </div>
+  </div>
+</section>
+<section class="visualiser-section">
+  <div class="visualiser-wrapper">
+    <div class="visualiser-text">
+      <h2>Try Our Tile Visualiser</h2>
+      <p>Preview how your favorite tiles will look in your kitchen, bathroom, or living space before making a decision. Easy, interactive, and free to use!</p>
+      <a href="#">Launch Visualiser</a>
+    </div>
+    <div class="visualiser-image">
+      <img src="assets/download (4).jpg" alt="Tile Visualiser">
+    </div>
+  </div>
+</section>
+
+  <main>
+    <!-- Tiles Section -->
+    <section id="tiles">
+      <h1 class="section-title">Tiles Collection</h1>
+      <div class="tiles-grid">
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Marble Tile" />
+          <div class="content">
+            <h2>Marble Elegance</h2>
+            <p>Premium white marble tile with subtle gray veining for timeless elegance.</p>
+            <div class="price">₹1,200 / sq.ft</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=400&q=80" alt="Wooden Tile" />
+          <div class="content">
+            <h2>Wood Grain Classic</h2>
+            <p>Durable wood-look ceramic tiles that bring warmth and natural beauty.</p>
+            <div class="price">₹900 / sq.ft</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&q=80" alt="Geometric Tile" />
+          <div class="content">
+            <h2>Geo Patterned</h2>
+            <p>Contemporary geometric patterned tiles to add character to any space.</p>
+            <div class="price">₹1,050 / sq.ft</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1523206489230-c0122bf4f1c0?auto=format&fit=crop&w=400&q=80" alt="Glossy Tile" />
+          <div class="content">
+            <h2>Glossy White</h2>
+            <p>Sleek and shiny white tiles perfect for modern bathrooms and kitchens.</p>
+            <div class="price">₹850 / sq.ft</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bathware Section -->
+    <section id="bathware">
+      <h1 class="section-title">Bathware Collection</h1>
+      <div class="tiles-grid">
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1582456042294-ea6c3f78f5bf?auto=format&fit=crop&w=400&q=80" alt="Modern Sink" />
+          <div class="content">
+            <h2>Modern Sink</h2>
+            <p>Stylish and compact sink with easy-clean surface for any bathroom.</p>
+            <div class="price">₹3,500</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Elegant Bathtub" />
+          <div class="content">
+            <h2>Elegant Bathtub</h2>
+            <p>Deep soaking tub with sleek design to relax after a long day.</p>
+            <div class="price">₹15,000</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1556228724-fc63531e7e45?auto=format&fit=crop&w=400&q=80" alt="Wall-mounted Faucet" />
+          <div class="content">
+            <h2>Wall Faucet</h2>
+            <p>Durable and easy-to-install faucet designed for modern bathrooms.</p>
+            <div class="price">₹2,200</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1581579182953-bcd86bbdfc35?auto=format&fit=crop&w=400&q=80" alt="Bathroom Mirror" />
+          <div class="content">
+            <h2>Illuminated Mirror</h2>
+            <p>LED-lit bathroom mirror for perfect lighting and style.</p>
+            <div class="price">₹4,800</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Products Section -->
+    <section id="smart-products">
+      <h1 class="section-title">Smart Products</h1>
+      <div class="tiles-grid">
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1584270354949-12c15c6c6b37?auto=format&fit=crop&w=400&q=80" alt="Smart Thermostat" />
+          <div class="content">
+            <h2>Smart Thermostat</h2>
+            <p>Energy efficient thermostat controllable from your smartphone.</p>
+            <div class="price">₹6,500</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80" alt="Smart Light Bulb" />
+          <div class="content">
+            <h2>Smart Light Bulb</h2>
+            <p>Adjust brightness and colors with voice or app control.</p>
+            <div class="price">₹1,200</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1554774853-df3d646d0f3f?auto=format&fit=crop&w=400&q=80" alt="Smart Lock" />
+          <div class="content">
+            <h2>Smart Lock</h2>
+            <p>Secure your home with keyless entry and remote monitoring.</p>
+            <div class="price">₹8,500</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=400&q=80" alt="Smart Smoke Detector" />
+          <div class="content">
+            <h2>Smart Smoke Detector</h2>
+            <p>Real-time smoke alerts sent directly to your phone.</p>
+            <div class="price">₹3,800</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section id="accessories">
+      <h1 class="section-title">Accessories</h1>
+      <div class="tiles-grid">
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=400&q=80" alt="Designer Door Handle" />
+          <div class="content">
+            <h2>Designer Door Handle</h2>
+            <p>Elegant and durable handles to complement your doors.</p>
+            <div class="price">₹1,100</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=400&q=80" alt="Cabinet Knobs" />
+          <div class="content">
+            <h2>Cabinet Knobs</h2>
+            <p>Stylish knobs in multiple finishes for kitchen and bathroom cabinets.</p>
+            <div class="price">₹450 (per piece)</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=400&q=80" alt="Wall Hooks" />
+          <div class="content">
+            <h2>Wall Hooks</h2>
+            <p>Strong and decorative hooks for towels and robes.</p>
+            <div class="price">₹300 (per piece)</div>
+          </div>
+        </div>
+        <div class="tile-card">
+          <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=400&q=80" alt="Bathroom Shelf" />
+          <div class="content">
+            <h2>Bathroom Shelf</h2>
+            <p>Compact shelves to organize your essentials with style.</p>
+            <div class="price">₹1,500</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<section class="innovation-section">
+  <div class="innovation-container">
+    <h2 class="innovation-title">Innovation at Its Core</h2>
+    <p class="innovation-desc">At Somany, innovation isn't just a word — it's a philosophy. Discover how cutting-edge technology is shaping the future of tile design and installation.</p>
+    <div class="innovation-video">
+      <iframe src="https://www.youtube.com/embed/9C1f1U1EvuI" title="Innovation Video" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#press">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#help-center">Help Center</a></li>
+          <li><a href="#terms">Terms of Service</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <p>Email: support@somanystyle.com</p>
+          <p>Phone: +91 12345 67890</p>
+          <p>Address: 123 Main Street, City, Country</p>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#facebook">Facebook</a></li>
+          <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#twitter">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2025 SomanyStyle. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+      const nav = document.getElementById('nav-menu');
+      nav.classList.toggle('show');
+    }
+
+    // Slideshow functionality
+    const slides = document.getElementById('slides');
+    const dotsContainer = document.getElementById('dots-container');
+    const totalSlides = slides.children.length;
+    let currentIndex = 0;
+
+    // Create dots
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.addEventListener('click', () => {
+        goToSlide(i);
+      });
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateSlidePosition() {
+      slides.style.transform = 'translateX(' + (-currentIndex * 100) + '%)';
+      const dots = dotsContainer.children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('active', i === currentIndex);
+      }
+    }
+
+    function changeSlide(n) {
+      currentIndex = (currentIndex + n + totalSlides) % totalSlides;
+      updateSlidePosition();
+    }
+
+    function goToSlide(n) {
+      currentIndex = n;
+      updateSlidePosition();
+    }
+
+    // Auto slide every 5 seconds
+    setInterval(() => {
+      changeSlide(1);
+    }, 5000);
+  </script>
+</body>
+</html>
